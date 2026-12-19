@@ -68,8 +68,8 @@
 
       const className = code.className || '';
       if (!/language-/.test(className)) {
-        code.classList.add('language-r');
-        pre.classList.add('language-r');
+        code.classList.add('language-text');
+        pre.classList.add('language-text');
       } else {
         const langMatch = className.match(/language-([\w-]+)/);
         if (langMatch) pre.classList.add(`language-${langMatch[1]}`);
@@ -121,10 +121,6 @@
         }, 1200);
       });
     });
-
-    if (window.Prism) {
-      window.Prism.highlightAll();
-    }
 
     document
       .querySelectorAll('img:not([loading])')

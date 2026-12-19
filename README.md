@@ -8,7 +8,9 @@ Run `npm ci` on a fresh checkout or after the lockfile changes. Run `npm run dev
 
 ## Add an article
 
-Create `_posts/YYYY-MM-DD-name.md`. Use a unique slug for that date and category.
+Run `npm run new:post -- r example "記事のタイトル"` to create a Markdown file in `_posts/` with the current time in Japan. Replace `r` with the category key and `example` with a unique lowercase slug. The command never overwrites an existing file.
+
+You can also create `_posts/YYYY-MM-DD-name.md` manually.
 
 ```markdown
 ---
@@ -32,6 +34,6 @@ Use an optional `excerpt` field to override the first paragraph. The example URL
 
 ## Check and publish
 
-Run `npm run build` and `npm test`. The build writes `dist/`. Use a fresh checkout for deployment so deleted pages cannot remain in the output.
+Run `npm run check` to build `dist/` and check links, metadata and assets. Prism highlights code during the build. Plotly Basic and MathJax are served locally on the distribution viewer page. Use the Liquid filter `assetUrl` for CSS, scripts and icons to refresh their URLs only when the files change.
 
-The migration requires a one-time switch in GitHub Settings → Pages → Build and deployment → Source → GitHub Actions. Keep the custom domain `tai-psy.com`. Coordinate the switch with merging the migration into `main`. The workflow builds and tests on a clean runner and deploys only from `main`. After switching, verify the domain, a Japanese article, `/feed.xml` and `/sitemap.xml`.
+GitHub Actions builds and tests on a clean runner and deploys only from `main`. After publishing, verify `https://tai-psy.com/`, a Japanese article, `/feed.xml` and `/sitemap.xml`.

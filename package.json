@@ -7,12 +7,17 @@
   },
   "scripts": {
     "dev": "eleventy --serve",
+    "new:post": "node scripts/new-post.js",
+    "check": "npm run build && npm test",
     "build": "eleventy",
     "test": "node --test"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.8",
     "markdown-it": "^14.3.4",
-    "markdown-it-anchor": "^9.2.1"
+    "markdown-it-anchor": "^9.2.1",
+    "mathjax": "^3.2.2",
+    "plotly.js-basic-dist-min": "^3.7.0",
+    "prismjs": "^1.30.0"
   }
 }

@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 
@@ -27,14 +28,38 @@ test("check links, assets, metadata and sitemap", () => {
     const url = "/" + path.replaceAll("\\", "/").replace(/index\.html$/, "");
     assert.ok(body.includes('rel="canonical" href="' + site.url + url + '"'), path);
     assert.equal(sitemap.includes("<loc>" + site.url + url + "</loc>"), !body.includes('content="noindex"'), path);
-    for (const [, link] of body.matchAll(/(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
-      const target = decodeURI(new URL(link, site.url).pathname);
+    for (const [, link] of body.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      const resolved = new URL(link, site.url + url);
+      if (resolved.origin !== site.url) continue;
+      const target = decodeURI(resolved.pathname);
       assert.ok(routes.has(target) || (!target.endsWith("/") && existsSync("dist" + target)), path + " → " + link);
+      if (resolved.hash && routes.has(target)) {
+        const linked = read(target.slice(1) + (target.endsWith("/") ? "index.html" : ""));
+        assert.ok(linked.includes('id="' + decodeURIComponent(resolved.hash.slice(1)) + '"'), path + " → " + link);
+      }
     }
     for (const [, data] of body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       assert.equal(JSON.parse(data).url, site.url + url);
     }
   }
+});
+
+test("scripts and styles load locally and asset versions match the files", () => {
+  for (const path of html) {
+    const body = read(path);
+    for (const [, link] of body.matchAll(/<(?:script|img|link)\b(?![^>]*rel="canonical")[^>]*?\b(?:href|src)="([^"]+)"/g)) {
+      const asset = new URL(link, site.url);
+      assert.equal(asset.origin, site.url, path + " → " + link);
+      const digest = createHash("sha256").update(readFileSync("dist" + asset.pathname)).digest("hex");
+      assert.equal(asset.searchParams.get("v"), digest.slice(0, 12), link);
+    }
+    assert.equal(body.includes("prism.min.css"), body.includes("<pre><code"), path);
+    assert.doesNotMatch(body, /<script[^>]*src="[^"]*prism/i);
+    for (const script of ["plotly-basic.min.js", "tex-svg.js"]) {
+      assert.equal(body.includes(script), body.includes('class="probability-viewer"'), path);
+    }
+  }
+  assert.match(read("r/20241220/1/index.html"), /<span class="token /);
 });
 
 test("show only populated categories and link every article", () => {
