@@ -4,3 +4,6 @@ _site
 .jekyll-metadata
 vendor
 frames_out
+
+node_modules/
+dist/

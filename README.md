@@ -1,21 +1,37 @@
 # tai-psy.com
 
-Taiyo Fujita's personal website built with Jekyll.
+Eleventy generates the site from Markdown, Liquid and static assets. Use Node.js 22 or later.
 
-## Local Development
+## Preview
 
-Run the local server:
+Run `npm ci` on a fresh checkout or after the lockfile changes. Run `npm run dev` and open the local URL it prints. Save a source file to refresh the preview.
 
-```powershell
-bundle exec jekyll serve
+## Add an article
+
+Create `_posts/YYYY-MM-DD-name.md`. Use a unique slug for that date and category.
+
+```markdown
+---
+layout: post
+title: "記事のタイトル"
+date: 2026-12-19T12:00:00+09:00
+categories: [r]
+slug: "example"
+---
+
+The opening paragraph becomes the excerpt.
 ```
 
-## Production
+Use an optional `excerpt` field to override the first paragraph. The example URL is `/r/20261219/example/`. Keep published dates, slugs and category keys stable. Every post in this folder is published on build.
 
-Published via GitHub Pages:
+## Update pages
 
-- https://tai-psy.com/
+- Edit the homepage in `index.md` and fixed pages in `pages/`. These files contain HTML and Liquid.
+- Each `pages/categories/*.md` file supplies its title, URL, category key, subtitle and display order. Use the key as the filename. An optional `card_label` shortens the subtitle on the column page. Empty categories stay accessible but have no card.
+- Edit site details in `_data/site.json`, layouts in `_layouts/` and navigation in `_includes/header.html`.
 
-## Notes
+## Check and publish
 
-- If you change `_config.yml`, restart the Jekyll server.
+Run `npm run build` and `npm test`. The build writes `dist/`. Use a fresh checkout for deployment so deleted pages cannot remain in the output.
+
+The migration requires a one-time switch in GitHub Settings → Pages → Build and deployment → Source → GitHub Actions. Keep the custom domain `tai-psy.com`. Coordinate the switch with merging the migration into `main`. The workflow builds and tests on a clean runner and deploys only from `main`. After switching, verify the domain, a Japanese article, `/feed.xml` and `/sitemap.xml`.

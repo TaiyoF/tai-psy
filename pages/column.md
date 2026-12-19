@@ -13,41 +13,29 @@ permalink: /column/
     <section class="categories-section">
         <h2>カテゴリー一覧</h2>
         <div class="categories-grid">
-            {% if site.categories.r and site.categories.r.size > 0 %}
-            <a href="{% link pages/categories/r.md %}" class="category-card"><h3>R</h3><p>Data Analysis</p></a>
+            {% for topic in collections.topics %}
+            {% assign key = topic.data.category_key %}
+            {% if collections.byCategory[key].size > 0 %}
+            <a href="{{ topic.url }}" class="category-card"><h3>{{ topic.data.title }}</h3><p>{{ topic.data.card_label | default: topic.data.subtitle }}</p></a>
             {% endif %}
-            {% if site.categories.programming and site.categories.programming.size > 0 %}
-            <a href="{% link pages/categories/programming.md %}" class="category-card"><h3>プログラミング</h3><p>Programming</p></a>
-            {% endif %}
-            {% if site.categories.qualtrics and site.categories.qualtrics.size > 0 %}
-            <a href="{% link pages/categories/qualtrics.md %}" class="category-card"><h3>Qualtrics</h3><p>Survey Design</p></a>
-            {% endif %}
-            {% if site.categories.statistics and site.categories.statistics.size > 0 %}
-            <a href="{% link pages/categories/statistics.md %}" class="category-card"><h3>統計学</h3><p>Statistics</p></a>
-            {% endif %}
-            {% if site.categories.research and site.categories.research.size > 0 %}
-            <a href="{% link pages/categories/research.md %}" class="category-card"><h3>研究</h3><p>Research</p></a>
-            {% endif %}
-            {% if site.categories.blog and site.categories.blog.size > 0 %}
-            <a href="{% link pages/categories/blog.md %}" class="category-card"><h3>ブログ</h3><p>Blog</p></a>
-            {% endif %}
+            {% endfor %}
         </div>
     </section>
 
     <section class="recent-articles-section">
         <h2>最新記事</h2>
         <div class="articles-grid">
-            {% assign recent_posts = site.posts | slice: 0, 6 %}
+            {% assign recent_posts = collections.posts | reverse | slice: 0, 6 %}
             {% for post in recent_posts %}
-            <a class="post-card post-card--link" href="{{ post.url | relative_url }}">
-                <h3 class="article-title">{{ post.title }}</h3>
+            <a class="post-card post-card--link" href="{{ post.url }}">
+                <h3 class="article-title">{{ post.data.title }}</h3>
                 <p class="article-excerpt">
-                    {{ post.excerpt | strip_html | strip_newlines | strip | truncate: 120 }}
+                    {{ post.data.excerpt | strip_html | strip_newlines | strip | truncate: 120 }}
                 </p>
                 <div class="post-footer-inline">
                     <div class="post-meta">
                         <span class="post-date">{{ post.date | date: "%Y年%m月%d日" }}</span>
-                        <span class="post-category">{{ post.categories | first }}</span>
+                        <span class="post-category">{{ post.data.categories | first }}</span>
                     </div>
                     <span class="article-link">続きを読む →</span>
                 </div>
@@ -56,4 +44,3 @@ permalink: /column/
         </div>
     </section>
 </div>
-

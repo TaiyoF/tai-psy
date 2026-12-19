@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "tidyplotsで棒グラフを作成する"
-date: 2024-12-20 14:29:28 +0900
+date: 2024-12-20T14:29:28+09:00
 categories: [r]
 tags: [R, tidyplots, 棒グラフ]
 slug: "1"

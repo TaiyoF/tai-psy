@@ -2,7 +2,9 @@
 layout: default
 title: "研究"
 permalink: /research/
+subtitle: "Research"
+category_key: research
+order: 5
 ---
 
-{% include category_page.html subtitle="Research" category_key="research" category_label="研究" %}
-
+{% include "category_page.html" %}

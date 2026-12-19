@@ -2,7 +2,9 @@
 layout: default
 title: "ブログ"
 permalink: /blog/
+subtitle: "Blog"
+category_key: blog
+order: 6
 ---
 
-{% include category_page.html subtitle="Blog" category_key="blog" category_label="ブログ" %}
-
+{% include "category_page.html" %}

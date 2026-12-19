@@ -1,0 +1,28 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+<title>{{ site.title | escape }}</title>
+<subtitle>{{ site.description | escape }}</subtitle>
+<link href="{{ site.url }}/feed.xml" rel="self"/>
+<link href="{{ site.url }}/"/>
+<id>{{ site.url }}/feed.xml</id>
+<updated>{{ collections.posts.last.date | date_to_xmlschema }}</updated>
+<author><name>{{ site.title | escape }}</name></author>
+{% assign latest = collections.posts | reverse | slice: 0, 10 %}
+{% for post in latest %}
+<entry>
+<title>{{ post.data.title | escape }}</title>
+<link href="{{ site.url }}{{ post.url }}"/>
+<id>{{ site.url }}/{{ post.data.categories | join: "/" }}/{{ post.date | date: "%Y%m%d" }}/{{ post.data.slug }}</id>
+<published>{{ post.date | date_to_xmlschema }}</published>
+<updated>{{ post.data.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+{% assign base = post.url | prepend: site.url %}
+{% for tag in post.data.tags %}<category term="{{ tag | escape }}"/>{% endfor %}
+<summary>{{ post.data.excerpt | strip_html | escape }}</summary>
+<content type="html" xml:base="{{ base }}">{{ post.content | escape }}</content>
+</entry>
+{% endfor %}
+</feed>

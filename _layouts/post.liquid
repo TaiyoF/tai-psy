@@ -1,0 +1,46 @@
+---
+layout: default
+---
+
+<div class="page-header">
+  <h1 class="post-title">{{ title }}</h1>
+  <div class="post-meta-inline">
+    <span class="post-date">{{ page.date | date: "%Y年%m月%d日" }}</span>
+  </div>
+</div>
+
+<nav class="post-breadcrumb">
+  <a href="/">ホーム</a>
+  <span class="sep">›</span>
+  <a href="/column/">コラム</a>
+  {% assign primary_category = categories | first %}
+  {% if primary_category %}
+    <span class="sep">›</span>
+    {% for topic in collections.topics %}
+      {% if topic.data.category_key == primary_category %}
+        <a href="{{ topic.url }}">{{ topic.data.title }}</a>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</nav>
+
+<article class="post">
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    {% assign prevPost = collections.posts | getPreviousCollectionItem: page %}
+    {% assign nextPost = collections.posts | getNextCollectionItem: page %}
+    {% if prevPost or nextPost %}
+      <nav class="post-navigation">
+        {% if prevPost %}
+          <a href="{{ prevPost.url }}" class="prev-post">{{ prevPost.data.title }}</a>
+        {% endif %}
+        {% if nextPost %}
+          <a href="{{ nextPost.url }}" class="next-post">{{ nextPost.data.title }}</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </footer>
+</article>

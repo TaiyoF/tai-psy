@@ -2,7 +2,9 @@
 layout: default
 title: "統計学"
 permalink: /statistics/
+subtitle: "Statistics"
+category_key: statistics
+order: 4
 ---
 
-{% include category_page.html subtitle="Statistics" category_key="statistics" category_label="統計学" %}
-
+{% include "category_page.html" %}

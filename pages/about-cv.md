@@ -11,7 +11,7 @@ show_papers: false
 </div>
 
 <div class="cv-content">
-    {% if page.show_papers %}
+    {% if show_papers %}
     <section class="cv-section">
         <div class="cv-card">
             <h2>査読付き論文</h2>

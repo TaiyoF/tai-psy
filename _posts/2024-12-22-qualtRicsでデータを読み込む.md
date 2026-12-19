@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "qualtRicsでデータを読み込む"
-date: 2024-12-22 04:28:36 +0900
+date: 2024-12-22T04:28:36+09:00
 categories: [r]
 tags: [R, qualtRics]
 slug: "3"

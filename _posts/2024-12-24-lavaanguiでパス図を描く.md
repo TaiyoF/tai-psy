@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "lavaanguiでパス図を描く"
-date: 2024-12-24 20:28:51 +0900
+date: 2024-12-24T20:28:51+09:00
 categories: [r]
 tags: [lavaan, lavaangui, R]
 slug: "5"
