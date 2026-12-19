@@ -3,8 +3,9 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 
-const read = path => readFileSync("dist/" + path, "utf8");
-const html = readdirSync("dist", { recursive: true }).filter(p => p.endsWith(".html"));
+const output = process.env.TAI_PSY_TEST_OUTPUT || "dist";
+const read = path => readFileSync(output + "/" + path, "utf8");
+const html = readdirSync(output, { recursive: true }).filter(p => p.endsWith(".html"));
 const site = JSON.parse(readFileSync("_data/site.json", "utf8"));
 const routes = new Set(html.map(p => "/" + p.replaceAll("\\", "/").replace(/index\.html$/, "")));
 
@@ -32,7 +33,7 @@ test("check links, assets, metadata and sitemap", () => {
       const resolved = new URL(link, site.url + url);
       if (resolved.origin !== site.url) continue;
       const target = decodeURI(resolved.pathname);
-      assert.ok(routes.has(target) || (!target.endsWith("/") && existsSync("dist" + target)), path + " → " + link);
+      assert.ok(routes.has(target) || (!target.endsWith("/") && existsSync(output + target)), path + " → " + link);
       if (resolved.hash && routes.has(target)) {
         const linked = read(target.slice(1) + (target.endsWith("/") ? "index.html" : ""));
         assert.ok(linked.includes('id="' + decodeURIComponent(resolved.hash.slice(1)) + '"'), path + " → " + link);
@@ -50,7 +51,7 @@ test("scripts and styles load locally and asset versions match the files", () =>
     for (const [, link] of body.matchAll(/<(?:script|img|link)\b(?![^>]*rel="canonical")[^>]*?\b(?:href|src)="([^"]+)"/g)) {
       const asset = new URL(link, site.url);
       assert.equal(asset.origin, site.url, path + " → " + link);
-      const digest = createHash("sha256").update(readFileSync("dist" + asset.pathname)).digest("hex");
+      const digest = createHash("sha256").update(readFileSync(output + asset.pathname)).digest("hex");
       assert.equal(asset.searchParams.get("v"), digest.slice(0, 12), link);
     }
     assert.equal(body.includes("prism.min.css"), body.includes("<pre><code"), path);

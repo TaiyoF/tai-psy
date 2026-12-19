@@ -22,3 +22,16 @@ test("keep both inequality signs when rendering the probability", () => {
   viewer.state = { probability: { mode: "interval", a: -1, b: 1 } };
   assert.equal(viewer.formatProbabilityText("normal", { mean: 0, stddev: 1 }), "P(-1 <= X <= 1) = 0.682689");
 });
+
+test("discrete intervals include endpoints and ignore non-integer gaps", () => {
+  const viewer = Object.create(Viewer.prototype);
+  const probability = (mode, a, b) => {
+    viewer.state = { probability: { mode, a, b } };
+    return viewer.calculateProbability("binomial", { n: 2, p: 0.5 });
+  };
+  assert.equal(probability("interval", 1, 1), 0.5);
+  assert.equal(probability("interval", 2, 1), 0.75);
+  assert.equal(probability("interval", 0.1, 0.9), 0);
+  assert.equal(probability("right", 0, 1), 0.75);
+  assert.equal(probability("two-tail", 0, 2), 0.5);
+});

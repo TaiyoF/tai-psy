@@ -37,3 +37,7 @@ Use an optional `excerpt` field to override the first paragraph. The example URL
 Run `npm run check` to build `dist/` and check links, metadata and assets. Prism highlights code during the build. Plotly Basic and MathJax are served locally on the distribution viewer page. Use the Liquid filter `assetUrl` for CSS, scripts and icons to refresh their URLs only when the files change.
 
 GitHub Actions builds and tests on a clean runner and deploys only from `main`. After publishing, verify `https://tai-psy.com/`, a Japanese article, `/feed.xml` and `/sitemap.xml`.
+
+## Continuous integration
+
+Pull requests and pushes to branches other than `main` run `npm ci` and `npm run check` without deploying. On `main` the Pages workflow runs the build and tests before deployment. For a local check, run `npm run check`. The Sunday completion check uses a temporary build directory and sets `TAI_PSY_TEST_OUTPUT` for the tests to keep the existing `dist` intact.
